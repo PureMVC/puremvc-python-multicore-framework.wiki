@@ -3,7 +3,7 @@
 PureMVC is a lightweight framework for creating applications based upon the classic [Model-View-Controller](http://en.wikipedia.org/wiki/Model-view-controller) design meta-pattern. It supports [modular programming](http://en.wikipedia.org/wiki/Modular_programming) through the use of [Multiton](http://en.wikipedia.org/wiki/Multiton) Core actors instead of the [Singleton](http://en.wikipedia.org/wiki/Singleton_pattern)s used in the [Standard Version](https://github.com/PureMVC/puremvc-python-standard-framework/wiki).
 
 * [PyPI Package](https://pypi.org/project/PureMVC/)
-* [API Docs](https://puremvc.org/pages/docs/Python/multicore)
+* [API Docs](https://puremvc.org/puremvc-python-multicore-framework/)
 * [Legacy Implementation](https://github.com/PureMVC/puremvc-python-multicore-framework/tree/1.0.1)
 
 # Installation
@@ -11,32 +11,67 @@ PureMVC is a lightweight framework for creating applications based upon the clas
 ```commandline
 pip install PureMVC
 ```
-<!---
-Development: pip install -e .
-Testing: pytest test/
-Build: python -m build
-Publish: twine upload dist/*
+---
 
-Documentation: Generate
-mkdir docs && cd docs && sphinx-quickstart --sep -p PureMVC -a "Saad Shams" -v "2.0.0" -r "BSD 3-Clause License" -l "en"
-cd ../ && sphinx-apidoc -o docs/source src/puremvc && cd docs && make html && open build/html/index.html && cd ..
+## Development
 
-Documentation: Update
-sphinx-apidoc -o docs/source src/puremvc --force && cd docs && make html && open build/html/index.html && cd ..
+### Install Dependency (Editable Package)
+```shell
+pip install -e .
+```
 
-conf.py
-import os
-import sys
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'src')))
-extensions = ['sphinx.ext.autodoc']
-html_theme = 'sphinx_rtd_theme'
+### Type Checking
+```shell
+pip install mypy
+mypy ./src
+```
 
-index.rst
-13: modules
--->
+### Testing
+```shell
+pytest test/
+```
+
+### Build & Publish
+```shell
+python -m build
+twine upload dist/*
+```
+
+### Generate Documentation with Sphinx
+- Install Sphinx and theme:
+  ```shell
+  pip install sphinx sphinx_rtd_theme
+  ```
+- Initialize Docs
+  ```shell
+  mkdir docs && cd docs 
+  sphinx-quickstart --sep -p PureMVC -a "Saad Shams" -v "2.0" -r "2.0.0" -l "en"
+  ```
+- Generate API docs and build HTML:
+  ```shell
+  cd ../ && sphinx-apidoc -o docs/source src/puremvc && cd docs && make html && cd .. && open docs/build/html/index.html
+  ```
+
+- To update docs after code changes:
+  ```shell
+  sphinx-apidoc -o docs/source src/puremvc --force && cd docs && make html && cd .. && open docs/build/html/index.html
+  ```
+- Snippet: conf.py
+  ```python
+  import os
+  import sys
+  sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'src')))
+  extensions = ['sphinx.ext.autodoc']
+  html_theme = 'sphinx_rtd_theme'
+  ```
+- Snippet: index.rst
+  ```
+  13: modules
+  ```
+---
 
 ## Status
-Production - [Version 2.0.1](https://github.com/PureMVC/puremvc-python-multicore-framework/blob/master/VERSION)
+Production - [Version 2.0.2](https://github.com/PureMVC/puremvc-python-multicore-framework/blob/master/VERSION)
 
 ## Platforms / Technologies
 * [Python](http://en.wikipedia.org/wiki/Python_(programming_language))
